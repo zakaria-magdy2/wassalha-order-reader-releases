@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تكّة (Takka) — تحميل التطبيق للكمبيوتر والموبايل</title>
+  <meta name="description" content="تكّة — قراءة صور الطلبات بالذكاء الاصطناعي وملء البيانات بسرعة بضغطة واحدة على الكمبيوتر والموبايل." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='24' y='24' width='464' height='464' rx='108' fill='%230f52ba'/%3E%3Crect x='86' y='142' width='286' height='276' rx='32' fill='%23ffffff'/%3E%3Ccircle cx='348' cy='164' r='68' fill='%2338bdf8'/%3E%3Cpath d='M362 114 L312 172 H345 L334 214 L388 154 H355 Z' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f7;
+      --ink: #141920;
+      --muted: #52606d;
+      --border: #d8dee6;
+      --primary: #0f52ba;
+      --primary-hover: #0c4299;
+      --primary-soft: #e8f0fe;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(15, 82, 186, 0.2);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .dl-grid {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .dl-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .dl-btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .dl-btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .dl-btn-outline:hover {
+      background: var(--surface-muted);
+      border-color: var(--primary);
+    }
+
+    .dl-btn-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    .dl-btn-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .dl-btn-meta {
+      font-size: 12px;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .release-meta {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .feat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feat-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 4px 0;
+    }
+
+    .feat-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .help-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .help-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .help-list {
+      margin: 0;
+      padding: 0 18px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .help-list strong {
+      color: var(--ink);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 24px 16px;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+      .dl-grid,
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <svg width="36" height="36" viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="bgBlueSm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1560d4" />
+              <stop offset="100%" stop-color="#0b3f96" />
+            </linearGradient>
+            <mask id="cardCutoutSm">
+              <rect width="512" height="512" fill="#ffffff" />
+              <circle cx="348" cy="164" r="88" fill="#000000" />
+            </mask>
+          </defs>
+          <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgBlueSm)" />
+          <g mask="url(#cardCutoutSm)">
+            <rect x="86" y="142" width="286" height="276" rx="32" fill="#ffffff" />
+            <rect x="128" y="200" width="118" height="30" rx="15" fill="#0f52ba" />
+            <rect x="128" y="262" width="194" height="28" rx="14" fill="#93c5fd" />
+            <rect x="128" y="322" width="136" height="28" rx="14" fill="#bfdbfe" />
+          </g>
+          <circle cx="348" cy="164" r="68" fill="#38bdf8" />
+          <path d="M362 114 L312 172 H345 L334 214 L388 154 H355 Z" fill="#ffffff" />
+          <line x1="406" y1="98" x2="424" y2="80" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+          <line x1="428" y1="138" x2="448" y2="132" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+        </svg>
+        <div>
+          <div class="brand-name">تكّة</div>
+          <div class="brand-sub">ملء البيانات في تكّة</div>
+        </div>
+      </div>
+      <span class="ver-pill" id="version-pill">الإصدار v1.0.0</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <svg class="hero-logo" viewBox="0 0 512 512" aria-label="شعار تكّة">
+        <defs>
+          <linearGradient id="bgBlueLg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1560d4" />
+            <stop offset="100%" stop-color="#0b3f96" />
+          </linearGradient>
+          <mask id="cardCutoutLg">
+            <rect width="512" height="512" fill="#ffffff" />
+            <circle cx="348" cy="164" r="88" fill="#000000" />
+          </mask>
+        </defs>
+        <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgBlueLg)" />
+        <g mask="url(#cardCutoutLg)">
+          <rect x="86" y="142" width="286" height="276" rx="32" fill="#ffffff" />
+          <rect x="128" y="200" width="118" height="30" rx="15" fill="#0f52ba" />
+          <rect x="128" y="262" width="194" height="28" rx="14" fill="#93c5fd" />
+          <rect x="128" y="322" width="136" height="28" rx="14" fill="#bfdbfe" />
+        </g>
+        <circle cx="348" cy="164" r="68" fill="#38bdf8" />
+        <path d="M362 114 L312 172 H345 L334 214 L388 154 H355 Z" fill="#ffffff" />
+        <line x1="406" y1="98" x2="424" y2="80" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+        <line x1="428" y1="138" x2="448" y2="132" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+      </svg>
+
+      <h1>حمّل تطبيق تكّة (Takka)</h1>
+      <p>
+        حوّل صور طلبات ماسنجر وواتساب إلى بيانات جاهزة ومملوءة تلقائياً في ثوانٍ — متاح للكمبيوتر (Windows) والموبايل (Android).
+      </p>
+
+      <div class="dl-grid">
+        <a
+          id="btn-win"
+          class="dl-btn dl-btn-primary"
+          href="https://github.com/zakaria-magdy2/wassalha-order-reader-releases/releases/latest/download/Takka-Setup-1.0.0-x64.exe"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+          <span class="dl-btn-text">
+            <span class="dl-btn-title">تحميل للكمبيوتر (Windows)</span>
+            <span class="dl-btn-meta" id="win-meta">ويندوز 10/11 (64-bit) • 125 ميجا</span>
+          </span>
+        </a>
+
+        <a
+          id="btn-android"
+          class="dl-btn dl-btn-outline"
+          href="https://github.com/zakaria-magdy2/wassalha-order-reader-releases/releases/latest/download/Takka-Mobile-1.0.0.apk"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+          <span class="dl-btn-text">
+            <span class="dl-btn-title">تحميل للموبايل (Android)</span>
+            <span class="dl-btn-meta" id="android-meta">ملف تثبيت APK • 3.2 ميجا</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="release-meta">
+        <span>فترة تجربة مجانية 3 أيام</span>
+        <span>•</span>
+        <span>تحديثات تلقائية مجانية</span>
+        <span>•</span>
+        <span id="release-date">أحدث إصدار رسمي</span>
+      </div>
+    </section>
+
+    <section class="features" aria-label="مميزات تكّة">
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+        </div>
+        <div>
+          <h2 class="feat-title">قراءة فورية بالذكاء الاصطناعي</h2>
+          <p class="feat-desc">اقرأ اسم العميل والموبايل والعنوان والمطلوب والمبلغ من أي لقطة شاشة خلال ثوانٍ.</p>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="M5 7h14" /><path d="M5 17h14" /></svg>
+        </div>
+        <div>
+          <h2 class="feat-title">حساب الأوزان تلقائياً</h2>
+          <p class="feat-desc">يقرأ الجرامات مباشرة من نص الطلب ويحفظ وزن الأدوات الثابتة مرة واحدة فقط.</p>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+        </div>
+        <div>
+          <h2 class="feat-title">وضعا «واحدة واحدة» و«الدفعة»</h2>
+          <p class="feat-desc">راجع قبل الحفظ أو شغّل الدفعة الكاملة مع إيقاف ذكي لو فيه أي بيان ناقص.</p>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+        </div>
+        <div>
+          <h2 class="feat-title">خصوصية كاملة لبياناتك</h2>
+          <p class="feat-desc">تسجيل الدخول على البوابة يتم بنفسك مباشرة — التطبيق لا يطلب أو يحفظ كلمة مرورك أبداً.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="help-box">
+      <h2 class="help-title">ملاحظة سريعة عند التثبيت لأول مرة</h2>
+      <ul class="help-list">
+        <li>
+          <strong>على الكمبيوتر (Windows):</strong> لو ظهرت رسالة Windows SmartScreen، اضغط <strong>More info</strong> ثم <strong>Run anyway</strong> لبدء التثبيت.
+        </li>
+        <li>
+          <strong>على الموبايل (Android):</strong> بعد تنزيل ملف APK، اضغط عليه واسمح بـ <strong>التثبيت من هذا المصدر</strong>. ويمكنك مشاركة صور الطلبات مباشرة من ماسنجر إلى تكّة.
+        </li>
+      </ul>
+    </section>
+
+    <footer>تكّة (Takka) — جميع الحقوق محفوظة © 2026</footer>
+  </main>
+
+  <script>
+    (async function () {
+      function fmtMb(bytes) {
+        return (bytes / (1024 * 1024)).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0) + ' ميجا';
+      }
+      try {
+        var res = await fetch(
+          'https://api.github.com/repos/zakaria-magdy2/wassalha-order-reader-releases/releases/latest',
+          { headers: { Accept: 'application/vnd.github+json' } }
+        );
+        if (!res.ok) return;
+        var data = await res.json();
+        if (data.tag_name) {
+          document.getElementById('version-pill').textContent = 'الإصدار ' + data.tag_name;
+        }
+        if (data.published_at) {
+          var d = new Date(data.published_at);
+          if (!isNaN(d.getTime())) {
+            document.getElementById('release-date').textContent =
+              'تحديث ' + d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' });
+          }
+        }
+        var assets = Array.isArray(data.assets) ? data.assets : [];
+        var winAsset = assets.find(function (a) { return /\.exe$/i.test(a.name || ''); });
+        var apkAsset = assets.find(function (a) { return /\.apk$/i.test(a.name || ''); });
+        if (winAsset && winAsset.browser_download_url) {
+          document.getElementById('btn-win').href = winAsset.browser_download_url;
+          document.getElementById('win-meta').textContent = 'ويندوز 10/11 (64-bit) • ' + fmtMb(winAsset.size);
+        }
+        if (apkAsset && apkAsset.browser_download_url) {
+          document.getElementById('btn-android').href = apkAsset.browser_download_url;
+          document.getElementById('android-meta').textContent = 'ملف تثبيت APK • ' + fmtMb(apkAsset.size);
+        }
+      } catch (e) {
+        // Keep static fallback URLs
+      }
+    })();
+  </script>
+</body>
+</html>
