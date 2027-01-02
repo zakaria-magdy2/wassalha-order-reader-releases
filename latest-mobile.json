@@ -1,12 +1,12 @@
 {
-  "version": "1.2.1",
-  "tag": "v1.2.1",
-  "buildNumber": 17,
-  "publishedAt": "2027-01-02T17:22:59Z",
-  "commit": "6ae4ec28624907a2bb768921ab5884ba69e286d9",
-  "fileName": "Takka-Mobile-1.2.1.apk",
-  "sizeBytes": 6209850,
-  "sha256": "7ec333bee576d03172ab08a4274ec79d50ede409a5fd6a5974cd6d80675c9cc1",
-  "downloadUrl": "https://github.com/zakaria-magdy2/wassalha-order-reader-releases/releases/download/v1.2.1/Takka-Mobile-1.2.1.apk",
-  "rawDownloadUrl": "https://zakaria-magdy2.github.io/wassalha-order-reader-releases/builds/Takka-Mobile-1.2.1-build17-signed.apk"
+  "version": "1.2.2",
+  "tag": "v1.2.2",
+  "buildNumber": 18,
+  "publishedAt": "2027-01-02T17:54:40Z",
+  "commit": "53b80de8a6b4c8907f089b43a0e3d7af6c201e9c",
+  "fileName": "Takka-Mobile-1.2.2.apk",
+  "sizeBytes": 6209962,
+  "sha256": "e2a55b169e7484633f67c52e278814260fe4f2fd462cc930f36dc9e7bd68218f",
+  "downloadUrl": "https://github.com/zakaria-magdy2/wassalha-order-reader-releases/releases/download/v1.2.2/Takka-Mobile-1.2.2.apk",
+  "rawDownloadUrl": "https://zakaria-magdy2.github.io/wassalha-order-reader-releases/builds/Takka-Mobile-1.2.2-build18-signed.apk"
 }
