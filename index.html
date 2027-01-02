@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تكّة (Takka) — تحميل التطبيق للكمبيوتر والموبايل</title>
-  <meta name="description" content="تكّة — قراءة صور الطلبات بالذكاء الاصطناعي وملء البيانات بسرعة بضغطة واحدة على الكمبيوتر والموبايل." />
+  <title>تكّة (Takka) — تحميل تطبيق الموبايل (Android)</title>
+  <meta name="description" content="تكّة — قراءة صور الطلبات بالذكاء الاصطناعي وملء البيانات تلقائياً في وصلها أو تصدير إكسل على موبايل Android." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -59,6 +59,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand-row {
@@ -131,13 +132,13 @@
       font-size: 15px;
     }
 
-    .dl-grid {
+    .dl-single {
       width: 100%;
-      max-width: 680px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      max-width: 420px;
       margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .dl-btn {
@@ -146,7 +147,7 @@
       justify-content: center;
       gap: 12px;
       border-radius: var(--radius);
-      padding: 15px 18px;
+      padding: 16px 22px;
       font-weight: 600;
       border: 1px solid transparent;
       transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -162,17 +163,6 @@
       background: var(--primary-hover);
     }
 
-    .dl-btn-outline {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-
-    .dl-btn-outline:hover {
-      background: var(--surface-muted);
-      border-color: var(--primary);
-    }
-
     .dl-btn-text {
       display: flex;
       flex-direction: column;
@@ -182,13 +172,13 @@
     }
 
     .dl-btn-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
     }
 
     .dl-btn-meta {
       font-size: 12px;
-      opacity: 0.85;
+      opacity: 0.9;
       font-weight: 400;
     }
 
@@ -198,7 +188,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .features {
@@ -286,7 +276,6 @@
       .hero h1 {
         font-size: 22px;
       }
-      .dl-grid,
       .features {
         grid-template-columns: 1fr;
       }
@@ -322,10 +311,10 @@
         </svg>
         <div>
           <div class="brand-name">تكّة</div>
-          <div class="brand-sub">ملء البيانات في تكّة</div>
+          <div class="brand-sub">تطبيق الموبايل (Android)</div>
         </div>
       </div>
-      <span class="ver-pill" id="version-pill">الإصدار v1.1.0 · بناء #15</span>
+      <span class="ver-pill" id="version-pill">الإصدار v1.2.0 · بناء #16</span>
     </div>
   </header>
 
@@ -355,40 +344,24 @@
         <line x1="428" y1="138" x2="448" y2="132" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
       </svg>
 
-      <h1>حمّل تطبيق تكّة (Takka)</h1>
+      <h1>حمّل تطبيق تكّة للموبايل</h1>
       <p>
-        حوّل صور طلبات ماسنجر وواتساب إلى بيانات جاهزة ومملوءة تلقائياً في ثوانٍ — متاح للكمبيوتر (Windows) والموبايل (Android).
+        حوّل صور طلبات ماسنجر وواتساب إلى بيانات جاهزة ومملوءة تلقائياً في وصلها أو صدّر ملف إكسل في ثوانٍ من موبايلك الأندرويد.
       </p>
 
-      <div class="dl-grid">
+      <div class="dl-single">
         <a
           id="btn-android"
           class="dl-btn dl-btn-primary"
-          href="https://github.com/zakaria-magdy2/wassalha-order-reader-releases/raw/main/builds/Takka-Mobile-1.1.0-build15-signed.apk"
+          href="./builds/Takka-Mobile-1.2.0-build16-signed.apk"
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="5" y="2" width="14" height="20" rx="2" />
             <line x1="12" y1="18" x2="12.01" y2="18" />
           </svg>
           <span class="dl-btn-text">
-            <span class="dl-btn-title">تحميل للموبايل (Android)</span>
-            <span class="dl-btn-meta" id="android-meta">بناء #15 · ملف تثبيت APK • 5.9 ميجا</span>
-          </span>
-        </a>
-
-        <a
-          id="btn-win"
-          class="dl-btn dl-btn-outline"
-          href="https://github.com/zakaria-magdy2/wassalha-order-reader-releases/releases/download/v1.0.0/Takka-Setup-1.0.0-x64.exe"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="14" rx="2" />
-            <line x1="8" y1="21" x2="16" y2="21" />
-            <line x1="12" y1="17" x2="12" y2="21" />
-          </svg>
-          <span class="dl-btn-text">
-            <span class="dl-btn-title">تحميل للكمبيوتر (Windows)</span>
-            <span class="dl-btn-meta" id="win-meta">ويندوز 10/11 (64-bit) • 143 ميجا</span>
+            <span class="dl-btn-title">تحميل أحدث نسخة للأندرويد (APK)</span>
+            <span class="dl-btn-meta" id="android-meta">الإصدار v1.2.0 · بناء #16</span>
           </span>
         </a>
       </div>
@@ -396,9 +369,9 @@
       <div class="release-meta">
         <span>فترة تجربة مجانية 3 أيام</span>
         <span>•</span>
-        <span>تحديثات تلقائية للكمبيوتر • تحديث بتحميل APK للموبايل</span>
+        <span>يعمل بدون أي مفتاح API</span>
         <span>•</span>
-        <span id="release-date">أحدث إصدار رسمي — بناء #15</span>
+        <span id="release-date">أحدث إصدار رسمي</span>
       </div>
     </section>
 
@@ -409,7 +382,7 @@
         </div>
         <div>
           <h2 class="feat-title">قراءة فورية بالذكاء الاصطناعي</h2>
-          <p class="feat-desc">اقرأ اسم العميل والموبايل والعنوان والمطلوب والمبلغ من أي لقطة شاشة خلال ثوانٍ.</p>
+          <p class="feat-desc">اقرأ اسم العميل والموبايل والعنوان والمطلوب والمبلغ من أي لقطة شاشة خلال ثوانٍ، مع محرك محلي احتياطي بدون نت.</p>
         </div>
       </div>
 
@@ -419,7 +392,7 @@
         </div>
         <div>
           <h2 class="feat-title">حساب الأوزان تلقائياً</h2>
-          <p class="feat-desc">يقرأ الجرامات مباشرة من نص الطلب ويحفظ وزن الأدوات الثابتة مرة واحدة فقط.</p>
+          <p class="feat-desc">يقرأ الجرامات والكيلو مباشرة من نص الطلب ويحفظ وزن الأدوات الثابتة مرة واحدة فقط مع ضرب الكمية تلقائياً.</p>
         </div>
       </div>
 
@@ -428,8 +401,8 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
         </div>
         <div>
-          <h2 class="feat-title">وضعا «واحدة واحدة» و«الدفعة»</h2>
-          <p class="feat-desc">راجع قبل الحفظ أو شغّل الدفعة الكاملة مع إيقاف ذكي لو فيه أي بيان ناقص.</p>
+          <h2 class="feat-title">وضعا «واحدة واحدة» و«الدفعة» + إكسل</h2>
+          <p class="feat-desc">راجع قبل الحفظ أو شغّل الدفعة الكاملة مع «تكملة الباقي» عند أي توقف، أو صدّر ملف إكسل جاهز لوصلها.</p>
         </div>
       </div>
 
@@ -445,40 +418,57 @@
     </section>
 
     <section class="help-box">
-      <h2 class="help-title">ملاحظة سريعة عند التثبيت لأول مرة</h2>
+      <h2 class="help-title">طريقة التثبيت والتحديث على الأندرويد</h2>
       <ul class="help-list">
         <li>
-          <strong>على الموبايل (Android):</strong> بعد تنزيل ملف APK، اضغط عليه واسمح بـ <strong>التثبيت من هذا المصدر</strong> (أو اختر <strong>تحديث</strong> لو التطبيق مثبّت عندك بالفعل). ويمكنك مشاركة صور الطلبات مباشرة من ماسنجر إلى تكّة.
+          اضغط <strong>«تحميل أحدث نسخة للأندرويد (APK)»</strong> وانتظر انتهاء التنزيل.
         </li>
         <li>
-          <strong>على الكمبيوتر (Windows):</strong> لو ظهرت رسالة Windows SmartScreen، اضغط <strong>More info</strong> ثم <strong>Run anyway</strong> لبدء التثبيت.
+          لو عندك نسخة قديمة، اضغط على الملف الجديد واضغط <strong>تحديث (Update)</strong> مباشرة بدون مسح القديم — بياناتك وإعداداتك هتفضل محفوظة.
+        </li>
+        <li>
+          في أول تثبيت فقط، اسمح بـ <strong>التثبيت من هذا المصدر</strong>. ويمكنك مشاركة صور الطلبات مباشرة من ماسنجر أو واتساب إلى تكّة.
         </li>
       </ul>
     </section>
 
-    <footer>تكّة (Takka) — جميع الحقوق محفوظة © 2026</footer>
+    <footer>تكّة (Takka) — جميع الحقوق محفوظة © 2027</footer>
   </main>
 
   <script>
     (async function () {
       function fmtMb(bytes) {
+        if (typeof bytes !== 'number' || !isFinite(bytes) || bytes <= 0) return '';
         return (bytes / (1024 * 1024)).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0) + ' ميجا';
       }
       try {
-        var res = await fetch(
-          'https://api.github.com/repos/zakaria-magdy2/wassalha-order-reader-releases/releases/latest',
-          { headers: { Accept: 'application/vnd.github+json' } }
-        );
+        var res = await fetch('./latest-mobile.json', { cache: 'no-store' });
         if (!res.ok) return;
         var data = await res.json();
-        var assets = Array.isArray(data.assets) ? data.assets : [];
-        var winAsset = assets.find(function (a) { return /\.exe$/i.test(a.name || ''); });
-        if (winAsset && winAsset.browser_download_url) {
-          document.getElementById('btn-win').href = winAsset.browser_download_url;
-          document.getElementById('win-meta').textContent = 'ويندوز 10/11 (64-bit) • ' + fmtMb(winAsset.size);
+        var ver = data && data.version ? String(data.version) : '';
+        var buildNum = data && typeof data.buildNumber === 'number' ? data.buildNumber : 0;
+        var label = buildNum > 0 ? 'v' + ver + ' · بناء #' + buildNum : 'v' + ver;
+        if (ver) {
+          document.getElementById('version-pill').textContent = 'الإصدار ' + label;
         }
+        if (data && data.publishedAt) {
+          var d = new Date(data.publishedAt);
+          if (!isNaN(d.getTime())) {
+            document.getElementById('release-date').textContent =
+              'تحديث ' + d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Africa/Cairo' });
+          }
+        }
+        var targetUrl = (data && data.downloadUrl) || (data && data.rawDownloadUrl) || '';
+        if (targetUrl) {
+          document.getElementById('btn-android').href = targetUrl;
+        }
+        var sizeStr = fmtMb(data && data.sizeBytes);
+        var metaParts = ['ملف تثبيت APK'];
+        if (buildNum > 0) metaParts.push('بناء #' + buildNum);
+        if (sizeStr) metaParts.push(sizeStr);
+        document.getElementById('android-meta').textContent = metaParts.join(' · ');
       } catch (e) {
-        // Keep static fallback URLs
+        // Keep static fallback metadata and link
       }
     })();
   </script>
